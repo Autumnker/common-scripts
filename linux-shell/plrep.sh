@@ -80,7 +80,7 @@ for repo in "${repo_dirs[@]}"; do
     (( repo_count+=1 ))
     echo -e "${BLUE} --------------------------------------------------${NC}"
     echo -e "[${repo_count}/${repo_num}] Processing repository: '$repo'"
-    cd "$repo"  || { echo -e "${RED} Failed to enter directory: '$repo', skipping${NC}"; fail_handel "$repo" "Failed to enter directory"; continue; }
+    cd "$repo" || { echo -e "${RED} Failed to enter directory: '$repo', skipping${NC}"; fail_handel "$repo" "Failed to enter directory"; continue; }
 
     # Determine whether the current branch is the main branch.
     curr_branch=$(git branch --show-current)
