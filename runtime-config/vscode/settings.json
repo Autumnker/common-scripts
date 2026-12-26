@@ -1,0 +1,151 @@
+{
+    // ==================== 文件后缀映射 ====================
+    "files.associations": {
+        "*.config":"json",
+    },
+
+    // ==================== 编辑器设置 ====================
+    "editor.fontSize": 18, // 全局字体大小
+    // "editor.fontFamily": "'Consolas', 'JetBrains Mono', 'Courier New', monospace",
+    "editor.fontLigatures": false, // 关闭字体连字
+    "editor.mouseWheelZoom": true, // Ctrl+滚轮缩放字体
+    "editor.unicodeHighlight.nonBasicASCII": false, // 不突出显示非ASCII字符
+    // ==================== 工作台设置 ====================
+    "window.commandCenter": false, // 关闭标题栏命令中心
+    "chat.viewSessions.orientation": "stacked", // Chat 会话堆叠显示
+    // ==================== copilot Chat 设置 ====================
+    // "github.copilot.chat.cli.autoModel.enabled": false,
+    // ==================== C/C++插件 设置 ====================
+    "C_Cpp.formatting": "clangFormat", // C/C++ 默认使用 clang-Format 格式
+    // 使用项目中的 .clang-format（未找到时使用回退风格）
+    "C_Cpp.clang_format_style": "file",
+    // ==================== 语言特定格式化 ====================
+    "[cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools" // C++ 使用 Clang-Format插件 格式化
+    },
+    "[c]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools"
+    },
+    "[cmake]": {
+        "editor.defaultFormatter": "cheshirekow.cmake-format"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "vscode.html-language-features"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter"
+    },
+    // ==================== Git 相关配置 ====================
+    // ==================== CMake 设置 ====================
+    "makefile.configureOnOpen": true, // 打开项目时自动配置 Makefile
+    // ==================== C/C++ 扩展设置 ====================
+    "C_Cpp.errorSquiggles": "enabled", // 启用 C/C++ 错误波浪线
+    // ==================== Git 设置 ====================
+    "git.autofetch": true, // 自动获取远程仓库
+    "gitlens.graph.layout": "editor", // GitLens 提交图在编辑器内显示
+    // ==================== 安全设置 ====================
+    "security.workspace.trust.untrustedFiles": "open", // 不受信任文件直接打开
+    "security.allowedUNCHosts": [
+        "wsl.localhost",
+        "192.168.110.200"
+    ],
+    // ==================== 终端设置 ====================
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.enableMultiLinePasteWarning": "never", // 禁止多行粘贴警告
+    "terminal.integrated.defaultProfile.linux": "bash",
+    // ==================== Copilot 设置 ====================
+    "github.copilot.nextEditSuggestions.enabled": false, // 关闭 Copilot 下一编辑建议
+    "editor.inlineSuggest.enabled": false, // 关闭内联建议
+    // ==================== 文件设置 ====================
+    "files.autoGuessEncoding": true, // 自动猜测文件编码
+    "explorer.confirmDelete": false, // 删除文件不确认
+    // ==================== SSH 远程平台 ====================
+    "remote.SSH.remotePlatform": {
+        "192.168.80.128": "linux",
+        "192.168.6.111": "linux",
+        "192.168.6.188": "linux",
+        "172.19.150.56": "linux",
+        "192.168.6.172": "linux",
+        "192.168.6.100": "linux",
+        "192.168.6.176": "linux",
+        "192.168.6.126": "linux",
+        "192.168.6.167": "linux",
+        "192.168.6.163": "linux",
+        "192.168.6.183": "linux",
+        "192.168.6.134": "linux",
+        "192.168.6.127": "linux",
+        "192.168.111.205": "linux",
+        "192.168.128.214": "linux",
+        "192.168.111.99": "linux",
+        "192.168.112.199": "linux",
+        "172.31.125.102": "linux",
+        "192.168.111.94": "linux",
+        "192.168.110.52": "linux",
+        "192.168.111.172": "linux",
+        "192.168.111.239": "linux",
+        "192.168.111.131": "linux",
+        "[wsl-zqhai]172.29.241.145": "linux"
+    },
+    // ==================== Python 环境 ====================
+    // "python-envs.defaultEnvManager": "ms-python.python:conda",
+    // "python-envs.defaultPackageManager": "ms-python.python:conda",
+    // ==================== DeepSeek 插件 ====================
+    "deepseek-copilot.baseUrl": "http://192.168.110.22:28080/v1",
+    "chat.tools.urls.autoApprove": {
+        "https://code.visualstudio.com": true,
+        "https://github.com/microsoft/vscode/wiki": true,
+        "https://github.com/jiminghe/xspublic/releases": true,
+        "https://raw.githubusercontent.com/IntelRealSense/realsense-ros/ros2-legacy": true,
+        "https://cdn.jsdelivr.net/gh/ros2/rcl@jazzy/rcl_lifecycle": true,
+        "https://index.ros.org/p/ros_jazzy_librealsense2": true,
+        "http://packages.ros.org/ros2/ubuntu/dists/noble/main/binary-arm64": true,
+        "https://livox-wiki-cn.readthedocs.io/zh_CN/latest/_sources/tutorials/new_product/mid360/livox_eth_protocol_mid360.md.txt": true
+    },
+    "files.eol": "\n",
+    "diffEditor.hideUnchangedRegions.enabled": true,
+
+    // ==================== OAI 插件 ====================
+    "oaicopilot.commitLanguage": "Chinese (Simplified)",
+    "oaicopilot.baseUrl": "http://192.168.110.22:28080/v1",
+    "oaicopilot.models": [
+        {
+            "id": "deepseek-v4-flash",
+            "owned_by": "deepseek",
+            "context_length": 1048576,
+            "max_tokens": 65536,
+            "apiMode": "openai"
+        },
+        {
+            "id": "deepseek-v4-pro",
+            "owned_by": "deepseek",
+            "context_length": 1048576,
+            "max_tokens": 65536,
+            "apiMode": "openai"
+        }
+    ],
+    // ==================== OAI 插件结束 ====================
+    "chatgpt.localeOverride": "zh-CN",
+    "gitlens.graph.details.location": "bottom",
+    "gitlens.telemetry.enabled": false,
+    "telemetry.telemetryLevel": "off",
+    "gitlens.graph.changesColumn.enabled": true,
+    "diffEditor.renderSideBySide": false,
+    "diffEditor.useInlineViewWhenSpaceIsLimited": true,
+    "gitlens.blame.format": "${author|8?}·${message|35?}·${agoOrDate|8-}",
+    "workbench.colorTheme": "Default High Contrast",
+    "workbench.statusBar.visible": false,
+    "workbench.activityBar.location": "hidden",
+    "editor.minimap.enabled": false
+}

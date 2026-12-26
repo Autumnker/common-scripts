@@ -1,0 +1,58 @@
+[
+    {
+        "key": "alt+f",
+        "command": "workbench.action.toggleMaximizedPanel"
+    },
+    {
+        "key": "alt+d",
+        "command": "workbench.action.togglePanel"
+    },
+    {
+        "key": "ctrl+j",
+        "command": "-workbench.action.togglePanel"
+    },
+    {
+        "key": "alt+c",
+        "command": "workbench.action.quickOpenTerm",
+        "when": "terminalHasBeenCreated || terminalProcessSupported"
+    },
+    {
+        "key": "alt+m",
+        "command": "workbench.action.terminal.newWithProfile",
+        "args": {
+            "profileName": "Command Prompt"
+        },
+        "when": "isWindows"
+    },
+    {
+        "key": "alt+p",
+        "command": "workbench.action.terminal.newWithProfile",
+        "args": {
+            "profileName": "PowerShell"
+        },
+        "when": "isWindows"
+    },
+    {
+        "key": "alt+g",
+        "command": "workbench.action.terminal.newWithProfile",
+        "args": {
+            "profileName": "Git Bash"
+        },
+        "when": "isWindows"
+    },
+    {
+        "key": "alt+up",
+        "command": "workbench.action.terminal.focusPrevious",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "alt+down",
+        "command": "workbench.action.terminal.focusNext",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "alt+right",
+        "command": "workbench.action.terminal.split",
+        "when": "terminalFocus"
+    }
+]
