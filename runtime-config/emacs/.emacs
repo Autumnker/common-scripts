@@ -9,7 +9,8 @@
    ["#212526" "#ff4b4b" "#b4fa70" "#fce94f" "#729fcf" "#e090d7" "#8cc4ff" "#eeeeec"])
  '(custom-enabled-themes '(manoj-dark))
  '(ispell-dictionary nil)
- '(package-selected-packages '(counsel ivy leader-key cmake-mode use-package)))
+ '(package-selected-packages
+   '(company eglot counsel ivy leader-key cmake-mode use-package)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -57,6 +58,8 @@
 (global-set-key (kbd "C-a") 'back-to-indentation)   ; 交换 C-a 和 M-m，C-a 为到缩进后的行首
 (global-set-key (kbd "M-m") 'move-beginning-of-line)  ; 交换 C-a 和 M-m，M-m 为到真正的行首
 (global-set-key (kbd "C-c '") 'comment-or-uncomment-region) ; 为选中的代码加注释/去注释
+(global-set-key (kbd "C-c d") #'flymake-show-buffer-diagnostics) ; 查看flymake诊断列表
+(global-set-key (kbd "C-c e") #'eldoc-mode) ; 开关底部函数原型提示
 
 ;; 自定义函数
 ;; Faster move cursor
@@ -76,6 +79,7 @@
 ;;; 插件
 (use-package counsel
  :ensure t)
+
 (use-package ivy
  :ensure t
  :init
@@ -95,3 +99,33 @@
   ("C-x C-SPC" . 'counsel-mark-ring)
   :map minibuffer-local-map
   ("C-r" . counsel-minibuffer-history)))
+
+(use-package cmake-mode
+  :ensure t
+  :mode (("CMakeLists\\.txt\\'" . cmake-mode)
+	 ("\\.cmake\\'" . cmake-mode)))
+
+(use-package eglot
+  :ensure t
+  :hook ((c-mode . eglot-ensure)
+         (c++-mode . eglot-ensure)
+         (python-mode . eglot-ensure))
+  :config
+  ;; clangd 启动参数：查询系统 gcc 头文件路径
+  (add-to-list 'eglot-server-programs
+               '((c-mode c++-mode) . ("clangd" "--query-driver=/usr/bin/gcc")))
+  ;; 仅给 C 模式传 C11 fallback
+  (add-to-list 'eglot-server-programs
+               '((c-mode) . ("clangd" "--query-driver=/usr/bin/gcc"
+			     :initializationOptions (:fallbackFlags ["-std=c11"])))
+               t)
+  ;; Python: 全局配置 pylsp，开启 jedi 补全的参数提示和模糊匹配
+  (setq-default eglot-workspace-configuration
+                '(:pylsp (:plugins (:jedi_completion (:include_params t
+								      :fuzzy t))))))
+(with-eval-after-load 'eglot
+  (define-key eglot-mode-map (kbd "C-c f") #'eglot-format))
+
+(use-package company
+  :ensure t
+  :hook (after-init . global-company-mode))
